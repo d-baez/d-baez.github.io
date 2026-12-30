@@ -26,10 +26,6 @@
         <lastmod>2026-08-04</lastmod>
     </url>
     <url>
-        <loc>https://danielbaez.xyz/resume</loc>
-        <lastmod>2026-08-04</lastmod>
-    </url>
-    <url>
         <loc>https://danielbaez.xyz/song</loc>
         <lastmod>2026-08-04</lastmod>
     </url>
@@ -40,5 +36,9 @@
     <url>
         <loc>https://danielbaez.xyz/los-cedros</loc>
         <lastmod>2026-09-16</lastmod>
+    </url>
+    <url>
+        <loc>https://danielbaez.xyz/security</loc>
+        <lastmod>2026-10-01</lastmod>
     </url>
 </urlset>
