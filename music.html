@@ -44,6 +44,32 @@
     .apple-music-link { margin: 8px 0 0; font-size: 12px; }
     .apple-music-link a { color: #555; }
 
+    .untitled-profile-card {
+      max-width: 660px;
+      margin: 24px auto 0;
+      padding: clamp(20px, 5vw, 32px);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+      text-align: left;
+    }
+    .untitled-profile-card h2 {
+      margin: 0;
+      padding: 0;
+      font-size: 1.25rem;
+      text-align: left;
+    }
+    .untitled-profile-card p { margin: 8px 0 16px; color: #444; }
+    .untitled-profile-card a {
+      color: #03875a;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .untitled-profile-card a:hover,
+    .untitled-profile-card a:focus-visible { text-decoration: underline; }
+
     /* ── releases ────────────────────────────────────── */
     .releases { margin-bottom: 0; }
     .release-card {
@@ -204,6 +230,11 @@
     <!-- Apple Music Embed -->
     <iframe class="apple-music-embed" title="dj dale danny on Apple Music" allow="autoplay *; encrypted-media *;" frameborder="0" height="450" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/artist/dj-dale-danny/1738121003"></iframe>
     <p class="apple-music-link"><a href="https://music.apple.com/us/artist/dj-dale-danny/1738121003" target="_blank" rel="noopener">listen on Apple Music</a></p>
+    <section class="untitled-profile-card" aria-labelledby="untitled-profile-title">
+      <h2 id="untitled-profile-title">Find me on Untitled</h2>
+      <p>Explore my music profile and latest uploads on Untitled.</p>
+      <a href="https://untitled.stream/u/danielbaez" target="_blank" rel="noopener noreferrer">Open my Untitled profile <span aria-hidden="true">↗</span></a>
+    </section>
   </div>
 
 <section id="releases" class="releases">
