@@ -1,3 +1,0 @@
-# d-baez.github.io
-#
-
