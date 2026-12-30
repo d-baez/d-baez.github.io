@@ -1,0 +1,49 @@
+name: site checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: JavaScript syntax
+        run: |
+          for f in assets/js/*.js; do
+            node --check "$f"
+          done
+
+      - name: sitemap is well-formed XML
+        run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml'); print('sitemap ok')"
+
+      - name: local links and images exist
+        run: |
+          python3 - <<'PY'
+          import re, pathlib, urllib.parse
+          root = pathlib.Path('.')
+          pat = re.compile(r'''(?:src|href)=["']([^"']+)["']''', re.I)
+          missing = []
+          for page in sorted(root.glob('*.html')):
+              if page.name.startswith('_'):
+                  continue
+              for ref in pat.findall(page.read_text(encoding='utf-8', errors='replace')):
+                  if ref.startswith(('http://', 'https://', '//', 'mailto:', 'tel:', 'data:', '#')):
+                      continue
+                  path = urllib.parse.urlsplit(ref).path
+                  if not path:
+                      continue
+                  base = root / path.lstrip('/') if path.startswith('/') else page.parent / path
+                  if not (base.exists() or base.with_name(base.name + '.html').exists()):
+                      missing.append(f"{page}: {ref}")
+          if missing:
+              print('\n'.join(missing))
+              raise SystemExit(1)
+          print('no missing local references')
+          PY
