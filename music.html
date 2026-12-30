@@ -150,6 +150,8 @@
       object-fit: cover;
       border-radius: 8px;
     }
+    .event-photos figure.landscape { max-width: none; }
+    .event-photos img.landscape { aspect-ratio: auto; height: auto; object-fit: contain; }
     .event-photos figcaption {
       margin-top: 6px;
       font-family: 'IBM Plex Mono', monospace;
@@ -178,12 +180,9 @@
       <a href="https://danielbaez.xyz/about">about</a>
   </div>
 
-<div>
-  <img src="assets/images/dj-logo-banner.png" alt="dale danny logo" style="width: 100%; height: auto;"
-        height="1569" width="5240"/>
-</div>
-  <div id="header">
+  <div id="header" style="background: #fff; padding: 32px 16px;">
     <div>
+      <img src="assets/images/branding/global-dale-danny.svg" alt="Dale Danny logo" width="1113" height="805" style="display: block; margin: 0 auto 1rem; max-width: 320px; height: auto;">
       <h1> explore my music and the different platforms where you can stream </h1>
     </div>
   </div>
@@ -226,6 +225,19 @@
 
 <section id="past-events" class="past-events">
   <h2>Past events</h2>
+
+  <article class="event">
+    <div class="event-meta">
+      <time datetime="2026-12-04">December 4, 2026</time>
+    </div>
+    <h3>Latina Lesbian Night</h3>
+    <div class="event-photos">
+      <figure class="landscape">
+        <img class="landscape" src="assets/images/dj-dec-04.jpg" alt="DJ Dale Danny performing at Latina Lesbian Night, behind the decks in a purple sparkly backdrop" loading="lazy" decoding="async" width="1600" height="1200">
+        <figcaption>Latina Lesbian Night</figcaption>
+      </figure>
+    </div>
+  </article>
 
   <article class="event">
     <div class="event-meta">
